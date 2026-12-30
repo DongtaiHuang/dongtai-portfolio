@@ -1,4 +1,32 @@
 import Image from "next/image";
+import Link from "next/link";
+
+const featuredProjects = [
+  {
+    title: "Martlet — Campus Meetup & Community Platform",
+    date: "Nov 2026",
+    description:
+      "Campus social platform built by a team of 4, where McGill students create, discover, join, and manage meetups and explore an interactive campus map.",
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "MapLibre"],
+    image: "/martlet-home.png",
+    imageAlt: "Martlet home page with campus photo carousel",
+    href: "/projects/martlet",
+    demo: "https://martlet-brown.vercel.app",
+    repo: "https://github.com/DongtaiHuang/Martlet",
+  },
+  {
+    title: "MIRACLE — Poker Strategy Lab",
+    date: "Oct 2026 – Nov 2026",
+    description:
+      "Full-stack Texas Hold'em platform with a six-player engine, a CFR+ solver, hand-history analysis, and interactive decision training. Backed by 355 backend tests with 98% coverage.",
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Docker"],
+    image: "/miracle-study.png",
+    imageAlt: "MIRACLE Study workspace with a 169-hand strategy matrix",
+    href: "/projects/miracle-poker-lab",
+    demo: "https://miracle-poker-demo.onrender.com",
+    repo: "https://github.com/DongtaiHuang/GTO-Solver-Miracle",
+  },
+];
 
 export default function Home() {
   return (
@@ -209,13 +237,21 @@ export default function Home() {
               "Java",
               "Spring Boot",
               "Python",
-              "React",
+              "FastAPI",
+              "C",
+              "C++",
+              "JavaScript",
               "TypeScript",
+              "React",
               "Next.js",
               "Vue.js",
+              "Tailwind CSS",
               "SQL",
               "PostgreSQL",
               "MySQL",
+              "Supabase",
+              "Docker",
+              "Bash",
               "Git",
               "Maven",
             ].map((skill) => (
@@ -257,7 +293,7 @@ export default function Home() {
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-blue-400">
-                    Aug 2023 – Aug 2027
+                    Aug 2023 – Dec 2027
                   </p>
 
                   <h3 className="mt-2 text-2xl font-bold">
@@ -456,11 +492,80 @@ export default function Home() {
 
         <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-400">
           A selection of projects that demonstrate my experience with
-          full-stack development, backend systems, databases, and
+          full-stack development, backend systems, algorithms, databases, and
           hardware-software integration.
         </p>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        {/* Featured projects */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {featuredProjects.map((project) => (
+            <div
+              key={project.href}
+              className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-xl"
+            >
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                width={1440}
+                height={900}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="h-auto w-full border-b border-slate-800"
+              />
+
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-sm font-semibold text-blue-400">
+                  {project.date}
+                </p>
+
+                <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
+
+                <p className="mt-4 flex-1 leading-7 text-slate-400">
+                  {project.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-6 text-sm font-semibold text-blue-400">
+                  <Link
+                    href={project.href}
+                    className="transition hover:text-blue-300"
+                  >
+                    View Project →
+                  </Link>
+
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-blue-300"
+                  >
+                    Live Demo ↗
+                  </a>
+
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-blue-300"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {/* Project 1 */}
           <div className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-xl">
             <h3 className="text-xl font-semibold">
@@ -775,6 +880,43 @@ export default function Home() {
                 environments.
               </p>
             </div>
+
+            {/* Tutor */}
+            <article className="rounded-2xl border border-slate-800 bg-slate-900 p-7 transition hover:border-slate-700 md:p-8">
+              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-blue-400">
+                    Aug 2023 – Present
+                  </p>
+
+                  <h3 className="mt-2 text-2xl font-bold">
+                    High School Tutor
+                  </h3>
+
+                  <p className="mt-1 text-lg font-medium text-slate-300">
+                    A-Level / IGCSE Tutor
+                  </p>
+
+                  <p className="mt-1 text-sm text-slate-500">Online</p>
+                </div>
+
+                <span className="w-fit rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300">
+                  Leadership
+                </span>
+              </div>
+
+              <ul className="mt-7 space-y-4 leading-7 text-slate-400">
+                <li>
+                  • Mentor students through personalized study plans, progress
+                  tracking, and targeted feedback.
+                </li>
+
+                <li>
+                  • Help students strengthen their problem-solving skills and
+                  academic confidence.
+                </li>
+              </ul>
+            </article>
 
             {/* Manga Bistro */}
             <article className="rounded-2xl border border-slate-800 bg-slate-900 p-7 transition hover:border-slate-700 md:p-8">
